@@ -1,0 +1,96 @@
+from tabulate import tabulate
+from datetime import datetime
+
+tasks=[]
+priority_map={
+    "high":1,
+    "medium":2,
+    "low":3
+
+
+}
+def add_task():
+    totaltasks=int(input("enter total tasks: "))
+    for i in range(0,totaltasks):
+        name=input("Enter Task Name : ")
+        priority=input("enter priority(high/medium/low) : ")
+        Deadline=input("Enter deadline(DD-MM-YYYY) : ")
+    
+        task={
+            "name":name,
+            "priority":priority,
+            "deadline":Deadline 
+            }
+        print( )
+        tasks.append(task)
+      
+    print("add tasks")
+ 
+def sort_key(tasks):  
+    return (
+        priority_map[tasks["priority"]],
+        datetime.strptime(tasks["deadline"], "%d-%m-%Y")
+    )
+
+
+def show_task():
+    
+    data=[]
+    sorted_tasks = sorted(tasks,key=sort_key)
+    start=1
+    for t in sorted_tasks:
+        data.append([start,t['name'],t['priority'],t['deadline']])  
+        start=start+1
+    print(tabulate(data,headers=["No","Name", "Priority", "Deadline"], tablefmt="grid"))    
+
+
+def delete_task():
+    if not tasks:
+        print("No tasks to delete.")
+        return
+
+    sorted_tasks = sorted(tasks, key=sort_key)
+
+    data = []
+    for i, t in enumerate(sorted_tasks):
+        data.append([i, t['name'], t['priority'], t['deadline']])
+
+    print(tabulate(data, headers=["No", "Name", "Priority", "Deadline"], tablefmt="grid"))
+
+    try:
+        choice = int(input("Enter task number to delete: "))
+        task_to_remove = sorted_tasks[choice - 1]
+
+        tasks.remove(task_to_remove)
+        print(f"🗑️ Removed: {task_to_remove['name']}")
+
+    except:
+        print("Invalid choice!") 
+           
+
+def main():
+    while True:
+        print("\n===== TASK MANAGER =====")
+        print("1. Add Task")
+        print("2. show Task")
+        print("3. Delete Task")
+        print("4. Exit")
+
+        choice = input("Enter choice: ")
+
+        if choice == "1":
+            add_task()
+        elif choice == "2":
+            show_task()
+        elif choice == "3":
+            delete_task()
+        elif choice == "4":
+            print("Exiting... ")
+            break
+        else:
+            print("Invalid option!")
+
+
+main()   
+
+
